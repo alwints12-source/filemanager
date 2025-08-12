@@ -1,0 +1,34 @@
+@startuml
+package "Cloud File Storage System" {
+  class User {
+    +_id:ObjectId
+    +email:String
+    +passwordHash:String
+    +role:String
+    +createdAt:Date
+  }
+
+  class FileMeta {
+    +_id:ObjectId
+    +owner:ObjectId
+    +filename:String
+    +contentType:String
+    +length:Number
+    +md5:String
+    +gridFsId:ObjectId
+    +createdAt:Date
+    +updatedAt:Date
+  }
+
+  class AuthService
+  class GridFSService
+  class FilesController
+  class JWTMiddleware
+  class MongoDB
+
+  User "1" --> "0..*" FileMeta : owns
+  FilesController ..> GridFSService
+  FilesController ..> JWTMiddleware
+  GridFSService ..> MongoDB
+}
+@enduml

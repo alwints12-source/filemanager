@@ -1,0 +1,24 @@
+@startuml
+'requirement diagram
+requirement R1 { id=R1
+text = "Users shall upload, store, list, download, rename, and delete files securely."
+}
+requirement R2 { id=R2
+text = "Files shall be stored encrypted at rest using MongoDB storage engine encryption or disk encryption."
+}
+requirement R3 { id=R3
+text = "Only authenticated users can access their own files."
+}
+requirement R4 { id=R4
+text = "Audit metadata captured (owner, timestamps, size, type)."
+}
+element Backend
+element Frontend
+element MongoDB
+
+Backend - satisfies -> R1
+Backend - satisfies -> R3
+MongoDB - satisfies -> R2
+Backend - verifies  -> R4
+Frontend - verifies -> R1
+@enduml

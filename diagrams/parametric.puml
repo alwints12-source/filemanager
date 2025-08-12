@@ -1,0 +1,12 @@
+@startuml
+class UploadLatencyConstraint {
+  +T_total = T_auth + T_network + T_write
+}
+class T_auth
+class T_network
+class T_write
+
+UploadLatencyConstraint -[hidden]down- T_auth
+UploadLatencyConstraint -[hidden]down- T_network
+UploadLatencyConstraint -[hidden]down- T_write
+@enduml
